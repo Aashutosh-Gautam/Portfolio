@@ -1,9 +1,321 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Aashutosh Gautam</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aashutosh Gautam</title>
+  <meta name="description" content="Aashutosh Gautam, B.Sc. CSIT student in Kathmandu, Nepal. Quiet notes on laptop power limits, OS tweaking, coursework databases, and small programming experiments.">
+  <meta name="author" content="Aashutosh Gautam">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+
+  <!-- Favicon strictly in the browser tab -->
+  <link rel="icon" type="image/png" href="./assets/favicon.png">
+  <link rel="apple-touch-icon" href="./assets/favicon.png">
+
+  <!-- Fonts: calm serif headings, readable body sans, monospace for technical details -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <h1>Hello, this is Aashutosh's website!</h1>
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <span class="site-name">Aashutosh Gautam</span>
+
+      <div class="header-links" aria-label="External links and CV">
+        <a class="header-link" href="https://github.com/Aashutosh-Gautam" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="header-link" href="https://linkedin.com/in/aashutosh-gautam-702766351" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="header-link" href="mailto:aashutosh.gautam2063@gmail.com">Gmail</a>
+        <a class="header-link header-cv" href="./assets/Aashutosh_Gautam_CV%20.pdf" download="Aashutosh_Gautam_CV.pdf">CV (PDF)</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <!-- SECTION 1 (LEFT-ALIGNED): Intro & blended B&W portrait -->
+    <section class="section section-intro align-left" aria-labelledby="intro-title">
+      <div class="section-block block-intro">
+        <div class="intro-row">
+          <figure class="portrait-wrap">
+            <img
+              class="portrait-img"
+              src="./assets/Profilepic.jpeg"
+              alt="Black and white portrait illustration of Aashutosh Gautam"
+              width="504"
+              height="672"
+              decoding="async"
+              fetchpriority="high"
+            >
+          </figure>
+
+          <div class="intro-copy-wrap">
+            <p class="mono-label">01 / whoami &middot; kathmandu, nepal</p>
+            <h1 class="intro-title" id="intro-title">A student who enjoys poking at how computers run underneath.</h1>
+            <p class="body-copy">
+              I am Aashutosh Gautam, studying B.Sc. CSIT at Asian School of Management and Technology (Tribhuvan University), graduating in 2028. Coursework keeps me busy with C, C++, Java, SQL, operating systems, and networks. Away from class, I mostly read hardware logs and tinker with laptop power limits to see why a fan spins up when almost nothing is open.
+            </p>
+          </div>
+        </div>
+
+        <div class="action-row" aria-label="Primary links">
+          <a class="btn btn-primary" href="./assets/Aashutosh_Gautam_CV%20.pdf" download="Aashutosh_Gautam_CV.pdf">Download CV</a>
+          <a class="btn" href="https://github.com/Aashutosh-Gautam" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="btn" href="https://linkedin.com/in/aashutosh-gautam-702766351" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="btn" href="mailto:aashutosh.gautam2063@gmail.com">Gmail</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 (RIGHT-ALIGNED): Optimization & OS Tweaking — Knobs & Philosophy -->
+    <section class="section align-right" aria-labelledby="tweaking-title">
+      <div class="section-block block-wide">
+        <p class="mono-label">02 / niche hobby &amp; main interest</p>
+        <h2 class="section-title" id="tweaking-title">Optimization &amp; OS Tweaking</h2>
+        <p class="body-copy">
+          It is a slightly weird hobby, honestly. I like watching sensor graphs, adjusting laptop power limits, trimming background bloat, and seeing how quiet and light a regular machine can feel on both Windows and Linux. Most tweaks are small boring experiments: if something lowers heat or idle drain without making the laptop feel sluggish, I keep it. Otherwise I revert it.
+        </p>
+
+        <div class="panel">
+          <div class="panel-header panel-header-right">
+            <span class="mono-meta">trial &amp; observation</span>
+            <span class="mono-title">// power_and_thermal_knobs.note</span>
+          </div>
+
+          <div class="param-list">
+            <div class="param-row param-row-right">
+              <div class="param-val">
+                Long-duration (PL1) and short-burst (PL2) package power limits. Balancing them keeps fan noise and heat calmer during long coding or reading sessions.
+              </div>
+              <div class="param-key">PL1 / PL2</div>
+            </div>
+
+            <div class="param-row param-row-right">
+              <div class="param-val">
+                The boost window that dictates how long the CPU lingers near PL2 before settling back to PL1. Shortening it stops brief spikes from heating the heatsink for no reason.
+              </div>
+              <div class="param-key">Tau</div>
+            </div>
+
+            <div class="param-row param-row-right">
+              <div class="param-val">
+                Intel Speed Shift Energy Performance Preference. One dial that nudges how eagerly clocks ramp up on small tasks like PDFs, browsers, or terminals.
+              </div>
+              <div class="param-key">Speed Shift EPP</div>
+            </div>
+
+            <div class="param-row param-row-right">
+              <div class="param-val">
+                Modest ratio ceilings per active core count so single-thread work stays snappy while all-core loads remain cooler and more predictable.
+              </div>
+              <div class="param-key">Per-core caps</div>
+            </div>
+
+            <div class="param-row param-row-right">
+              <div class="param-val">
+                Watching throttling flags, idle package draw, fan ramps, and battery discharge rates over time instead of trusting guesswork or placebo.
+              </div>
+              <div class="param-key">Thermals &amp; drain</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 (LEFT-ALIGNED): Optimization & OS Tweaking — Windows, Linux & Testing Workflow -->
+    <section class="section align-left" aria-labelledby="os-title">
+      <div class="section-block block-wide">
+        <p class="mono-label">03 / operating systems &amp; logs</p>
+        <h2 class="section-title" id="os-title">Windows, Linux &amp; how I test things</h2>
+        <p class="body-copy">
+          I bounce between Windows and Linux on the same hardware to see how each handles power scaling, idle wakeups, and background processes. Keeping both setups stripped down helps me understand what the OS is actually doing when I am not looking.
+        </p>
+
+        <div class="os-grid">
+          <div class="panel os-panel">
+            <div class="panel-header">
+              <span class="mono-title">// windows.setup</span>
+              <span class="mono-meta">daily tinkering</span>
+            </div>
+            <ul class="flat-list">
+              <li><span class="inline-code">ThrottleStop</span> for PL1, PL2, Tau, Speed Shift EPP, and per-core ratio testing.</li>
+              <li><span class="inline-code">HWiNFO64</span> sensor logs to watch package power, temperatures, clocks, and throttle flags.</li>
+              <li>Turning off startup apps, updaters, and background overlays I never actually use.</li>
+              <li>Comparing default power plans against lighter settings during normal study work.</li>
+            </ul>
+          </div>
+
+          <div class="panel os-panel">
+            <div class="panel-header">
+              <span class="mono-title">// linux.setup</span>
+              <span class="mono-meta">ubuntu / wsl</span>
+            </div>
+            <ul class="flat-list">
+              <li><span class="inline-code">TLP</span> for AC vs. battery tuning rules, CPU scaling profiles, and device power saving.</li>
+              <li><span class="inline-code">Intel LPMD</span> checks to observe low-power daemon behavior during quiet idle windows.</li>
+              <li>Disabling extra background daemons and keeping terminal workflows lightweight.</li>
+              <li>Comparing GCC builds, RAM footprint, and battery behavior between Ubuntu and Windows.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel workflow-panel">
+          <div class="panel-header">
+            <span class="mono-title">// testing_loop.sh</span>
+            <span class="mono-meta">one knob at a time</span>
+          </div>
+          <div class="workflow-grid">
+            <div class="workflow-step">
+              <span class="step-num">01</span>
+              <p class="step-title">Take a baseline</p>
+              <p class="step-desc">Check idle drain, fan curve, and typical load temps before editing anything.</p>
+            </div>
+            <div class="workflow-step">
+              <span class="step-num">02</span>
+              <p class="step-title">Touch one setting</p>
+              <p class="step-desc">Change a single limit, EPP value, or startup task so results stay traceable.</p>
+            </div>
+            <div class="workflow-step">
+              <span class="step-num">03</span>
+              <p class="step-title">Watch real use</p>
+              <p class="step-desc">Log behavior through ordinary browsing, compiling, and PDF reading.</p>
+            </div>
+            <div class="workflow-step">
+              <span class="step-num">04</span>
+              <p class="step-title">Keep or revert</p>
+              <p class="step-desc">No clear gain or weird lag means it goes right back to stock defaults.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="terminal-box" aria-label="Plain tuning notes summary">
+          <div class="panel-header">
+            <span class="mono-title">tuning_notes.txt</span>
+            <span class="mono-meta">read-only habit</span>
+          </div>
+          <pre class="terminal-code"><code>tools     : ThrottleStop, HWiNFO64, TLP, Intel LPMD
+knobs     : PL1, PL2, Tau, Speed Shift EPP, core ratio caps
+aim       : quieter fans, steadier temps, less idle battery drain
+principle : strip what I do not need; revert what feels worse<span class="cursor" aria-hidden="true">_</span></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 (RIGHT-ALIGNED): Projects — Exact Order, Static Text Blocks (ZERO Links) -->
+    <section class="section align-right" aria-labelledby="projects-title">
+      <div class="section-block block-projects">
+        <p class="mono-label">04 / coursework &amp; experiments</p>
+        <h2 class="section-title" id="projects-title">Projects</h2>
+        <p class="body-copy">
+          A small shelf of college assignments, hackathon work, and beginner tests. None of these are big commercial products, just honest practice while figuring things out.
+        </p>
+
+        <div class="projects-stack">
+          <!-- 1. StudyHub -->
+          <article class="project-card">
+            <div class="project-head project-head-right">
+              <span class="project-tag">html / css / js &middot; 2025</span>
+              <span class="project-num">01</span>
+            </div>
+            <h3 class="project-title">StudyHub (Asian Hack 2025)</h3>
+            <p class="project-copy">
+              A multi-page front-end college hackathon project built with a team as a student study planner. It received the Best UI/UX Award at Asian Hack (ASMT). For me it was mostly a simple layout and navigation exercise: organizing pages plainly, keeping text readable, and making links between sections easy to follow.
+            </p>
+          </article>
+
+          <!-- 2. DBMS Projects -->
+          <article class="project-card">
+            <div class="project-head project-head-right">
+              <span class="project-tag">sql / mariadb / mysql &middot; 4th sem</span>
+              <span class="project-num">02</span>
+            </div>
+            <h3 class="project-title">DBMS Projects (4th Sem)</h3>
+            <p class="project-copy">
+              Two coursework databases: the <em>PC Hardware Component Registry &amp; Management System</em> and the <em>Art Utilities Management System</em>. Most of the work went into drawing EER diagrams, walking through 1NF to 3NF normalization, setting foreign key constraints and views, and writing straightforward SQL queries to keep data tidy without duplication.
+            </p>
+          </article>
+
+          <!-- 3. Godot Experiments -->
+          <article class="project-card">
+            <div class="project-head project-head-right">
+              <span class="project-tag">godot engine &middot; beginner tests</span>
+              <span class="project-num">03</span>
+            </div>
+            <h3 class="project-title">Godot Experiments</h3>
+            <p class="project-copy">
+              Small beginner game-dev experiments made while learning how scenes and nodes fit together. Mostly basic 2D movement, simple scripting, collision and respawn logic, and rough sprite animation tests.
+            </p>
+          </article>
+
+          <!-- 4. Other Small Projects -->
+          <article class="project-card">
+            <div class="project-head project-head-right">
+              <span class="project-tag">c / c++ / python / opengl</span>
+              <span class="project-num">04</span>
+            </div>
+            <h3 class="project-title">Other Small Projects</h3>
+            <p class="project-copy">
+              Brief C, C++, and Python lab programs for data structures and coursework (compiled with MSYS2/GCC), OpenGL/GLUT computer graphics assignments, and ongoing plain-text notes logging hardware and power telemetry experiments.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5 (LEFT-ALIGNED): Education & Tools -->
+    <section class="section section-last align-left" aria-labelledby="education-title">
+      <div class="section-block block-edu">
+        <p class="mono-label">05 / school &amp; tools</p>
+        <h2 class="section-title" id="education-title">Education &amp; stack</h2>
+
+        <div class="edu-list">
+          <div class="edu-row">
+            <span class="edu-period">2024 &ndash; 2028 (expected)</span>
+            <div class="edu-body">
+              <p class="edu-title">B.Sc. Computer Science and Information Technology (B.Sc. CSIT)</p>
+              <p class="edu-meta">Asian School of Management and Technology, Tribhuvan University &middot; Kathmandu, Nepal</p>
+              <p class="edu-note">Semester III GPA: 3.20 (Data Structures &amp; Algorithms: A-). Relevant courses: DBMS, Operating Systems, Computer Networks, Data Structures &amp; Algorithms, Computer Architecture, Computer Graphics, and Object-Oriented Programming.</p>
+            </div>
+          </div>
+
+          <div class="edu-row">
+            <span class="edu-period">+2 Science</span>
+            <div class="edu-body">
+              <p class="edu-title">Higher Secondary Education (Science)</p>
+              <p class="edu-meta">National School of Sciences &middot; Kathmandu, Nepal</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="tools-box">
+          <span class="mono-title">// tools_on_disk</span>
+          <p class="tools-text">C, C++, Java, Python, SQL / MariaDB / MySQL, HTML, CSS, JavaScript, Godot Engine, Photopea, Git, VS Code, MSYS2 / GCC, XAMPP, ThrottleStop, HWiNFO64, TLP, Intel LPMD, Linux (Ubuntu / WSL).</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER (CENTERED) -->
+  <footer class="site-footer">
+    <div class="container footer-inner align-center">
+      <div class="footer-block">
+        <p class="footer-name">Aashutosh Gautam</p>
+        <p class="footer-meta">Kathmandu, Nepal &middot; <span id="current-year">2026</span></p>
+        <div class="footer-links" aria-label="Footer links">
+          <a class="footer-link" href="https://github.com/Aashutosh-Gautam" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="footer-link" href="https://linkedin.com/in/aashutosh-gautam-702766351" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="footer-link" href="mailto:aashutosh.gautam2063@gmail.com">Gmail</a>
+          <a class="footer-link" href="./assets/Aashutosh_Gautam_CV%20.pdf" download="Aashutosh_Gautam_CV.pdf">Download CV</a>
+          <button class="footer-btn" type="button" id="copy-email-btn" data-email="aashutosh.gautam2063@gmail.com">Copy email</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>Email copied</div>
+
+  <script src="script.js" defer></script>
 </body>
 </html>

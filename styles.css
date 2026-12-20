@@ -251,6 +251,7 @@ button {
 .block-edu {
   background-color: #111111;
   padding: var(--space-4);
+  border: 1.2px solid #f2f2f2;
 }
 
 @media (min-width: 768px) {

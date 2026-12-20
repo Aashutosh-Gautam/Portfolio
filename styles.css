@@ -399,13 +399,14 @@ button {
 }
 
 .intro-copy-wrap .body-copy {
-  margin-top: 0;
+  margin-top: 1.25rem;
   margin-bottom: 0;
   max-width: 90ch;
 }
 
 .intro-copy-wrap {
   min-width: 0;
+  margin-left: 0;
 }
 
 .action-row {
@@ -413,6 +414,7 @@ button {
   flex-wrap: wrap;
   justify-content: flex-start;
   gap: var(--space-1);
+  margin-top: 1.25rem;
 }
 
 .btn {
@@ -449,6 +451,7 @@ button {
 
   .intro-copy-wrap {
     flex: 1;
+    margin-left: 0;
   }
 
   .portrait-wrap {

@@ -48,23 +48,108 @@
     yearEl.textContent = String(new Date().getFullYear());
   }
 
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const revealItems = document.querySelectorAll(
-      ".section-block, .project-card, .tool-box, .key-value-table, .creative-strip"
-    );
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const portrait = document.querySelector(".portrait-img");
 
-    revealItems.forEach((item) => item.classList.add("reveal"));
+  if (portrait && !reducedMotion) {
+    portrait.style.opacity = "0";
+    portrait.style.transition = "opacity 1800ms ease-out";
+    requestAnimationFrame(() => {
+      portrait.style.opacity = "1";
+    });
+  }
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
+  const heroTitle = document.querySelector(".intro-title");
+  if (heroTitle && !reducedMotion) {
+    heroTitle.style.opacity = "0";
+    heroTitle.style.transition = "opacity 600ms ease-out";
+    requestAnimationFrame(() => {
+      heroTitle.style.opacity = "1";
+    });
+  }
+
+  const startCharacterTypewriter = (element, duration, startImmediately = false) => {
+    if (!element) return;
+
+    const text = element.textContent.trim();
+    element.setAttribute("aria-label", text);
+    element.style.minHeight = `${element.getBoundingClientRect().height}px`;
+
+    const textSpan = document.createElement("span");
+    const cursorSpan = document.createElement("span");
+    cursorSpan.className = "typewriter-cursor";
+    cursorSpan.setAttribute("aria-hidden", "true");
+    cursorSpan.textContent = "|";
+
+    element.replaceChildren(textSpan, cursorSpan);
+
+    const characters = Array.from(text);
+    const delayPerCharacter = duration / Math.max(characters.length, 1);
+    let index = 0;
+
+    const run = () => {
+      const timer = window.setInterval(() => {
+        textSpan.textContent += characters[index] || "";
+        index += 1;
+
+        if (index >= characters.length) {
+          window.clearInterval(timer);
+          cursorSpan.classList.add("is-finished");
         }
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -40px" });
+      }, delayPerCharacter);
+    };
 
-    revealItems.forEach((item) => observer.observe(item));
+    if (startImmediately) {
+      requestAnimationFrame(run);
+    } else {
+      run();
+    }
+  };
+
+  if (!reducedMotion) {
+    const heroParagraph = document.querySelector(".section-intro .body-copy");
+    startCharacterTypewriter(heroParagraph, 900, true);
+  }
+
+  const sections = document.querySelectorAll(
+    "main > section:not(.section-intro)"
+  );
+
+  if (reducedMotion) {
+    sections.forEach((section) => {
+      section.querySelector(":scope > .section-block")?.classList.add("is-visible");
+    });
+  } else {
+    sections.forEach((section) => {
+      section.querySelector(":scope > .section-block")?.classList.add("reveal");
+    });
+
+    sections.forEach((section) => {
+      section.querySelectorAll("h2, h3").forEach((heading) => {
+        heading.style.opacity = "0";
+        heading.style.transition = "opacity 600ms ease-out";
+      });
+    });
+
+    const sectionObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+
+        entry.target.querySelector(":scope > .section-block")?.classList.add("is-visible");
+
+        entry.target.querySelectorAll("h2, h3").forEach((heading) => {
+          heading.style.opacity = "1";
+        });
+
+        entry.target.querySelectorAll("p").forEach((paragraph) => {
+          startCharacterTypewriter(paragraph, 900);
+        });
+
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.2, rootMargin: "0px 0px -40px" });
+
+    sections.forEach((section) => sectionObserver.observe(section));
   }
 
 })();

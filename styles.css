@@ -40,7 +40,7 @@
   --z-toast: 200;    /* Copy-email notice */
 
   --container-max: none;
-  --header-height: 6rem;
+  --header-height: 2.5rem;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   color-scheme: dark;
@@ -61,6 +61,7 @@
 html {
   scroll-behavior: smooth;
   background-color: var(--bg);
+  zoom: 0.67;
   font-size: 180%;
 }
 
@@ -146,7 +147,7 @@ button {
   justify-content: space-between;
   gap: var(--space-3);
   min-height: var(--header-height);
-  padding-block: 1rem;
+  padding-block: 0.25rem;
   flex-wrap: wrap;
 }
 
@@ -198,7 +199,8 @@ button {
 }
 
 .section-intro {
-  padding-block: var(--space-8) var(--space-8);
+  padding-block: var(--space-8) var(--space-10);
+  border-bottom: 1.2px solid var(--border);
 }
 
 .section-last {
@@ -207,7 +209,7 @@ button {
 
 @media (min-width: 768px) {
   .section {
-    padding-block: var(--space-10);
+    padding-block: var(--space-12);
   }
 
   .section-intro {
@@ -952,7 +954,7 @@ button {
    ========================================================================== */
 
 .site-footer {
-  padding-block: var(--space-8) var(--space-10);
+  padding-block: var(--space-3) var(--space-4);
 }
 
 .footer-block {
@@ -1019,12 +1021,41 @@ button {
 .reveal {
   opacity: 0;
   transform: translateY(18px);
-  transition: opacity 520ms var(--ease), transform 520ms var(--ease);
+  transition: opacity 600ms ease-out, transform 600ms ease-out;
 }
 
 .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+.typewriter-cursor {
+  display: inline-block;
+  margin-left: 0.08em;
+  color: var(--text);
+  animation: typewriter-blink 650ms steps(1, end) infinite;
+}
+
+.typewriter-cursor.is-finished {
+  display: none;
+}
+
+@keyframes typewriter-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.align-left > .section-block.reveal {
+  transform: translateX(10vw) translateY(18px);
+}
+
+.align-right > .section-block.reveal {
+  transform: translateX(-10vw) translateY(18px);
+}
+
+.align-left > .section-block.reveal.is-visible,
+.align-right > .section-block.reveal.is-visible {
+  transform: translateX(0) translateY(0);
 }
 
 .project-card,
@@ -1119,6 +1150,10 @@ button {
   .reveal {
     opacity: 1;
     transform: none;
+  }
+
+  .typewriter-cursor {
+    display: none;
   }
 }
 

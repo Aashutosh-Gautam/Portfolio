@@ -270,6 +270,22 @@ button {
   text-align: left;
 }
 
+.align-left {
+  position: relative;
+}
+
+.align-left::before {
+  content: "";
+  position: absolute;
+  top: var(--space-12);
+  bottom: var(--space-12);
+  left: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--border) 12%, var(--border) 88%, transparent);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
 .align-left .section-block {
   margin-right: auto;
   margin-left: 0;
@@ -278,6 +294,22 @@ button {
 /* Right-aligned sections (2, 4) */
 .align-right {
   text-align: left;
+}
+
+.align-right {
+  position: relative;
+}
+
+.align-right::before {
+  content: "";
+  position: absolute;
+  top: var(--space-12);
+  bottom: var(--space-12);
+  right: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--border) 12%, var(--border) 88%, transparent);
+  opacity: 0.35;
+  pointer-events: none;
 }
 
 .align-right .section-block {
@@ -1046,11 +1078,11 @@ button {
 }
 
 .align-left > .section-block.reveal {
-  transform: translateX(10vw) translateY(18px);
+  transform: translateX(6vw) translateY(18px);
 }
 
 .align-right > .section-block.reveal {
-  transform: translateX(-10vw) translateY(18px);
+  transform: translateX(-6vw) translateY(18px);
 }
 
 .align-left > .section-block.reveal.is-visible,
@@ -1075,6 +1107,19 @@ button {
 @media (max-width: 639px) {
   :root {
     --header-height: 5.5rem;
+  }
+
+  .align-left::before,
+  .align-right::before {
+    display: none;
+  }
+
+  .align-left > .section-block.reveal {
+    transform: translateX(4vw) translateY(18px);
+  }
+
+  .align-right > .section-block.reveal {
+    transform: translateX(-4vw) translateY(18px);
   }
 
   html {

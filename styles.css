@@ -40,7 +40,7 @@
   --z-toast: 200;    /* Copy-email notice */
 
   --container-max: none;
-  --header-height: 78px;
+  --header-height: 6rem;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   color-scheme: dark;
@@ -61,8 +61,7 @@
 html {
   scroll-behavior: smooth;
   background-color: var(--bg);
-  zoom: 0.75;
-  font-size: 120%;
+  font-size: 180%;
 }
 
 body {
@@ -72,7 +71,7 @@ body {
   background-color: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 19.2px;
+  font-size: 28.8px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
@@ -147,7 +146,7 @@ button {
   justify-content: space-between;
   gap: var(--space-3);
   min-height: var(--header-height);
-  padding-block: 14px;
+  padding-block: 1rem;
   flex-wrap: wrap;
 }
 
@@ -360,7 +359,7 @@ button {
 .portrait-wrap {
   position: relative;
   z-index: var(--z-portrait);
-  width: 408px;
+  width: min(408px, 100%);
   max-width: 100%;
   aspect-ratio: 3 / 4;
   flex-shrink: 0;
@@ -429,7 +428,7 @@ button {
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   font-weight: 500;
-  padding: 9px 16px;
+  padding: 0.5625rem 1rem;
   border: 1.2px solid var(--border);
   background-color: var(--bg);
   color: var(--text);
@@ -694,12 +693,15 @@ button {
    ========================================================================== */
 
 .projects-stack {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr;
   gap: var(--space-2);
 }
 
 .project-card {
+  display: flex;
+  min-height: 16.25rem;
+  flex-direction: column;
   padding: var(--space-3);
   border: 1.2px solid var(--border);
   background-color: var(--surface);
@@ -726,10 +728,16 @@ button {
 .project-num {
   color: var(--text);
   font-weight: 500;
+  font-size: 2.5rem;
+  line-height: 1;
+  margin-bottom: var(--space-3);
 }
 
 .project-tag {
   color: var(--text-muted);
+  margin-top: auto;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
 }
 
 .project-title {
@@ -747,6 +755,12 @@ button {
   line-height: 1.65;
 }
 
+@media (min-width: 820px) {
+  .projects-stack {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 /* ==========================================================================
    Section 5 (LEFT-ALIGNED) — Education & Tools
    ========================================================================== */
@@ -755,6 +769,45 @@ button {
   border: 1.2px solid var(--border);
   background-color: var(--surface);
   margin-bottom: var(--space-3);
+}
+
+.education-stack {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
+}
+
+.tool-box {
+  min-height: 7.5rem;
+  padding: var(--space-2) var(--space-3);
+  border: 1.2px solid var(--border);
+  background-color: var(--surface);
+}
+
+.tool-box p {
+  margin-top: var(--space-1);
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+}
+
+@media (min-width: 820px) {
+  .education-stack {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .edu-list {
+    margin-bottom: 0;
+  }
+
+  .tools-grid {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 .edu-row {
@@ -794,7 +847,7 @@ button {
 
 @media (min-width: 680px) {
   .edu-row {
-    grid-template-columns: 172px 1fr;
+    grid-template-columns: 11rem 1fr;
     gap: var(--space-3);
     align-items: baseline;
   }
@@ -815,6 +868,83 @@ button {
   font-size: 0.9375rem;
   color: var(--text-muted);
   line-height: 1.65;
+}
+
+.tweak-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+.tweak-layout .body-copy {
+  margin-bottom: 0;
+}
+
+.key-value-table {
+  border: 1.2px solid var(--border);
+  margin: 0;
+  background-color: var(--surface);
+}
+
+.key-value-table div {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  border-bottom: 1.2px solid var(--border);
+}
+
+.key-value-table div:last-child {
+  border-bottom: 0;
+}
+
+.key-value-table dt,
+.key-value-table dd {
+  padding: var(--space-2) var(--space-3);
+  margin: 0;
+}
+
+.key-value-table dt {
+  font-family: var(--font-mono);
+  color: var(--text);
+  border-right: 1.2px solid var(--border);
+}
+
+.key-value-table dd {
+  color: var(--text-muted);
+}
+
+.creative-strip {
+  display: grid;
+  grid-template-columns: 1fr;
+  border: 1.2px solid var(--border);
+  background-color: var(--surface);
+}
+
+.creative-strip > div {
+  padding: var(--space-3);
+}
+
+.creative-strip > div + div {
+  border-top: 1.2px solid var(--border);
+}
+
+.creative-strip p {
+  color: var(--text-muted);
+  margin-top: var(--space-1);
+}
+
+@media (min-width: 680px) {
+  .tweak-layout {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .creative-strip {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .creative-strip > div + div {
+    border-top: 0;
+    border-left: 1.2px solid var(--border);
+  }
 }
 
 /* ==========================================================================
@@ -884,6 +1014,112 @@ button {
   opacity: 0;
   transform: translateY(6px);
   transition: opacity 150ms var(--ease), transform 150ms var(--ease);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 520ms var(--ease), transform 520ms var(--ease);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.project-card,
+.tool-box,
+.key-value-table,
+.creative-strip {
+  transition: border-color 160ms var(--ease), background-color 160ms var(--ease), transform 160ms var(--ease);
+}
+
+.project-card:hover,
+.tool-box:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+  background-color: var(--hover-bg);
+}
+
+@media (max-width: 639px) {
+  :root {
+    --header-height: 5.5rem;
+  }
+
+  html {
+    font-size: 150%;
+  }
+
+  body {
+    font-size: 20px;
+  }
+
+  .container {
+    padding-inline: var(--space-2);
+  }
+
+  .header-inner {
+    align-items: flex-start;
+  }
+
+  .header-links {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .section {
+    padding-block: var(--space-6);
+  }
+
+  .intro-row {
+    gap: var(--space-2);
+  }
+
+  .intro-title {
+    font-size: clamp(2.25rem, 12vw, 3.25rem);
+  }
+
+  .intro-copy-wrap {
+    width: 100%;
+  }
+
+  .portrait-wrap {
+    width: 100%;
+  }
+
+  .block-wide,
+  .block-projects,
+  .block-edu {
+    padding: var(--space-3);
+  }
+
+  .key-value-table div {
+    grid-template-columns: 1fr;
+  }
+
+  .key-value-table dt {
+    border-right: 0;
+    border-bottom: 1.2px solid var(--border);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .project-card,
+  .tool-box,
+  .key-value-table,
+  .creative-strip {
+    transition: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .toast.is-visible {

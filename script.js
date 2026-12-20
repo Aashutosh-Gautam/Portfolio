@@ -48,4 +48,23 @@
     yearEl.textContent = String(new Date().getFullYear());
   }
 
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const revealItems = document.querySelectorAll(
+      ".section-block, .project-card, .tool-box, .key-value-table, .creative-strip"
+    );
+
+    revealItems.forEach((item) => item.classList.add("reveal"));
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px" });
+
+    revealItems.forEach((item) => observer.observe(item));
+  }
+
 })();

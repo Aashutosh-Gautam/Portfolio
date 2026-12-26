@@ -1,155 +1,70 @@
-/* Minimal vanilla JS: copy-email notice and current footer year */
-
 (() => {
-  const copyBtn = document.getElementById("copy-email-btn");
-  const toast = document.getElementById("toast");
-  let toastTimer = null;
+  const menuButton = document.querySelector(".menu-toggle");
+  const navigation = document.querySelector(".primary-nav");
 
-  const showToast = (message) => {
-    if (!toast) return;
-    toast.textContent = message;
-    toast.hidden = false;
-    requestAnimationFrame(() => toast.classList.add("is-visible"));
-
-    if (toastTimer) window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(() => {
-      toast.classList.remove("is-visible");
-      window.setTimeout(() => {
-        toast.hidden = true;
-      }, 160);
-    }, 2000);
+  const closeMenu = () => {
+    if (!menuButton || !navigation) return;
+    menuButton.setAttribute("aria-expanded", "false");
+    navigation.classList.remove("is-open");
   };
 
-  if (copyBtn) {
-    copyBtn.addEventListener("click", async () => {
-      const email = copyBtn.dataset.email;
-      if (!email) return;
+  if (menuButton && navigation) {
+    menuButton.addEventListener("click", () => {
+      const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!isOpen));
+      navigation.classList.toggle("is-open", !isOpen);
+    });
 
-      try {
-        await navigator.clipboard.writeText(email);
-        showToast("Email copied");
-      } catch {
-        const helper = document.createElement("textarea");
-        helper.value = email;
-        helper.setAttribute("readonly", "");
-        helper.style.position = "fixed";
-        helper.style.opacity = "0";
-        document.body.appendChild(helper);
-        helper.select();
-        document.execCommand("copy");
-        document.body.removeChild(helper);
-        showToast("Email copied");
-      }
+    navigation.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeMenu();
     });
   }
 
-  const yearEl = document.getElementById("current-year");
-  if (yearEl) {
-    yearEl.textContent = String(new Date().getFullYear());
-  }
+  const year = document.getElementById("current-year");
+  if (year) year.textContent = String(new Date().getFullYear());
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const portrait = document.querySelector(".portrait-img");
+  const revealElements = document.querySelectorAll(".reveal");
 
-  if (portrait && !reducedMotion) {
-    portrait.style.opacity = "0";
-    portrait.style.transition = "opacity 1800ms ease-out";
-    requestAnimationFrame(() => {
-      portrait.style.opacity = "1";
-    });
-  }
-
-  const heroTitle = document.querySelector(".intro-title");
-  if (heroTitle && !reducedMotion) {
-    heroTitle.style.opacity = "0";
-    heroTitle.style.transition = "opacity 600ms ease-out";
-    requestAnimationFrame(() => {
-      heroTitle.style.opacity = "1";
-    });
-  }
-
-  const startCharacterTypewriter = (element, duration, startImmediately = false) => {
-    if (!element) return;
-
-    const text = element.textContent.trim();
-    element.setAttribute("aria-label", text);
-    element.style.minHeight = `${element.getBoundingClientRect().height}px`;
-
-    const textSpan = document.createElement("span");
-    const cursorSpan = document.createElement("span");
-    cursorSpan.className = "typewriter-cursor";
-    cursorSpan.setAttribute("aria-hidden", "true");
-    cursorSpan.textContent = "|";
-
-    element.replaceChildren(textSpan, cursorSpan);
-
-    const characters = Array.from(text);
-    const delayPerCharacter = duration / Math.max(characters.length, 1);
-    let index = 0;
-
-    const run = () => {
-      const timer = window.setInterval(() => {
-        textSpan.textContent += characters[index] || "";
-        index += 1;
-
-        if (index >= characters.length) {
-          window.clearInterval(timer);
-          cursorSpan.classList.add("is-finished");
-        }
-      }, delayPerCharacter);
-    };
-
-    if (startImmediately) {
-      requestAnimationFrame(run);
-    } else {
-      run();
-    }
-  };
-
-  if (!reducedMotion) {
-    const heroParagraph = document.querySelector(".section-intro .body-copy");
-    startCharacterTypewriter(heroParagraph, 900, true);
-  }
-
-  const sections = document.querySelectorAll(
-    "main > section:not(.section-intro)"
-  );
-
-  if (reducedMotion) {
-    sections.forEach((section) => {
-      section.querySelector(":scope > .section-block")?.classList.add("is-visible");
-    });
+  if (reducedMotion || !("IntersectionObserver" in window)) {
+    revealElements.forEach((element) => element.classList.add("is-visible"));
   } else {
-    sections.forEach((section) => {
-      section.querySelector(":scope > .section-block")?.classList.add("reveal");
-    });
-
-    sections.forEach((section) => {
-      section.querySelectorAll("h2, h3").forEach((heading) => {
-        heading.style.opacity = "0";
-        heading.style.transition = "opacity 600ms ease-out";
-      });
-    });
-
-    const sectionObserver = new IntersectionObserver((entries, observer) => {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
-
-        entry.target.querySelector(":scope > .section-block")?.classList.add("is-visible");
-
-        entry.target.querySelectorAll("h2, h3").forEach((heading) => {
-          heading.style.opacity = "1";
-        });
-
-        entry.target.querySelectorAll("p").forEach((paragraph) => {
-          startCharacterTypewriter(paragraph, 900);
-        });
-
+        entry.target.classList.add("is-visible");
         observer.unobserve(entry.target);
       });
-    }, { threshold: 0.2, rootMargin: "0px 0px -40px" });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px" });
 
-    sections.forEach((section) => sectionObserver.observe(section));
+    revealElements.forEach((element) => revealObserver.observe(element));
   }
 
+  const navLinks = Array.from(document.querySelectorAll(".primary-nav a[href^='#']"));
+  const sections = navLinks
+    .map((link) => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean);
+
+  if ("IntersectionObserver" in window) {
+    const activeObserver = new IntersectionObserver((entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+      if (!visible) return;
+
+      navLinks.forEach((link) => {
+        link.classList.toggle(
+          "is-active",
+          link.getAttribute("href") === `#${visible.target.id}`
+        );
+      });
+    }, { threshold: [0.25, 0.45, 0.65], rootMargin: "-20% 0px -55%" });
+
+    sections.forEach((section) => activeObserver.observe(section));
+  }
 })();
